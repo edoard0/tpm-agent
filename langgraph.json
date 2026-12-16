@@ -1,0 +1,9 @@
+{
+  "dependencies": [
+    "."
+  ],
+  "graphs": {
+    "tpm_agent": "./agent.py:agent"
+  },
+  "python_version": "3.13"
+}
