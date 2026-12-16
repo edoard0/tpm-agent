@@ -1,0 +1,19 @@
+# Render "Blueprint": tells Render how to build and run this app.
+# Render reads this file from your GitHub repo when you create the service.
+services:
+  - type: web
+    name: tpm-agent
+    runtime: python
+    plan: free                      # sleeps after ~15 min idle; ~30s cold start
+    buildCommand: pip install uv && uv sync --frozen --no-dev
+    startCommand: .venv/bin/uvicorn server:app --host 0.0.0.0 --port $PORT
+    healthCheckPath: /health
+    envVars:
+      - key: PYTHON_VERSION
+        value: "3.13.12"
+      - key: OPENAI_API_KEY
+        sync: false                 # "sync: false" = Render asks you for the value; it's never in git
+      - key: ACCESS_KEY
+        sync: false                 # leave empty in Render to make the agent fully public
+      - key: RATE_LIMIT
+        value: "20"

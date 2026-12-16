@@ -9,10 +9,16 @@ dependencies = [
     "langgraph>=1.0.3",
     "python-dotenv>=1.2.0",
     "mcp>=1.21.1,<2",                # FastMCP server (step 5)
+    "fastapi>=0.168.1",
+    "uvicorn[standard]>=0.57.0",
 ]
 
 [dependency-groups]
-dev = ["pytest>=8", "langgraph-cli[inmem]>=0.4.9"]
+dev = [
+    "pytest>=8",
+    "langgraph-cli[inmem]>=0.4.9",
+    "httpx>=0.29.0",
+]
 
 [tool.pytest.ini_options]
 pythonpath = ["."]
